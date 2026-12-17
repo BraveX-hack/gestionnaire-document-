@@ -1,0 +1,82 @@
+<%- include('../partials/header', { title: 'Détail du document' }) %>
+
+<div class="card">
+
+    <h1><%= document.titre %></h1>
+
+    <p><%= document.description || 'Aucune description' %></p>
+
+    <div class="detail-grid">
+
+        <div class="detail-item">
+            <span class="muted">Date de soumission</span>
+            <strong><%= document.date_soumission %></strong>
+        </div>
+
+        <div class="detail-item">
+            <span class="muted">Date de fin</span>
+            <strong><%= document.date_fin || '-' %></strong>
+        </div>
+
+        <div class="detail-item">
+            <span class="muted">Durée</span>
+            <strong><%= document.duree %> jours</strong>
+        </div>
+
+        <div class="detail-item">
+            <span class="muted">Jours restants</span>
+            <strong>
+                <%= typeof joursRestants !== 'undefined'
+                    ? joursRestants : '-' %>
+            </strong>
+        </div>
+
+        <div class="detail-item">
+            <span class="muted">Statut</span>
+            <span class="badge badge-<%= document.statut %>">
+                <%= document.statut.replace('_', ' ') %>
+            </span>
+        </div>
+
+    </div>
+
+    <% if (document.fichier) { %>
+        <div class="fichier-joint">
+            <span class="muted">Un fichier est joint à ce document</span>
+            <a href="/documents/<%= document.id %>/download"
+               target="_blank" rel="noopener"
+               class="btn btn-fichier">
+                Voir le fichier joint
+            </a>
+        </div>
+    <% } %>
+
+    <div class="actions">
+
+        <% if (currentUser.peutGerer) { %>
+
+            <a href="/documents/<%= document.id %>/modifier"
+               class="btn">
+                Modifier
+            </a>
+
+            <form action="/documents/<%= document.id %>?_method=DELETE"
+                  method="POST" data-confirm-delete>
+
+                <button type="submit" class="btn-danger">
+                    Supprimer
+                </button>
+
+            </form>
+
+        <% } %>
+
+        <a href="/documents" class="btn btn-light">
+            Retour
+        </a>
+
+    </div>
+
+</div>
+
+<%- include('../partials/footer') %>

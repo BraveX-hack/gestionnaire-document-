@@ -1,0 +1,20 @@
+
+<%- include('./partials/header', { title: 'Erreur' }) %>
+
+<div class="card form-card">
+
+    <h1>Une erreur est survenue</h1>
+
+    <p>
+        <%= typeof message !== 'undefined'
+            ? message
+            : 'Une erreur inattendue est survenue.' %>
+    </p>
+
+    <a href="/" class="btn">
+        Retour à l'accueil
+    </a>
+
+</div>
+
+<%- include('./partials/footer') %>

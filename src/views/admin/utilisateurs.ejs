@@ -1,0 +1,73 @@
+<%- include('../partials/header', { title: 'Utilisateurs' }) %>
+
+<div class="actions" style="justify-content:space-between">
+    <h1>Utilisateurs</h1>
+    <a href="/admin/journal" class="btn btn-light">Journal d'activité</a>
+</div>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Rôle</th>
+                <th>Compte</th>
+                <th>Inscription</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% utilisateurs.forEach(u => { %>
+                <tr>
+                    <td><%= u.email %></td>
+
+                    <td>
+                        <span class="badge badge-<%= u.role %>">
+                            <%= u.role.replace('_', ' ') %>
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge <%= u.actif ? 'badge-en_cours' : 'badge-inactif' %>">
+                            <%= u.actif ? 'Actif' : 'Désactivé' %>
+                        </span>
+                    </td>
+
+                    <td><%= u.created_at %></td>
+
+                    <td class="actions">
+                        <% if (u.role === 'super_admin' || u.id === currentUser.id) { %>
+                            <span class="muted">-</span>
+                        <% } else { %>
+
+                            <form action="/admin/utilisateurs/<%= u.id %>/role" method="POST">
+                                <input type="hidden" name="role"
+                                       value="<%= u.role === 'admin' ? 'utilisateur' : 'admin' %>">
+                                <button type="submit" class="btn-light btn-sm">
+                                    <%= u.role === 'admin' ? 'Rétrograder' : 'Promouvoir admin' %>
+                                </button>
+                            </form>
+
+                            <form action="/admin/utilisateurs/<%= u.id %>/actif" method="POST">
+                                <button type="submit" class="btn-light btn-sm">
+                                    <%= u.actif ? 'Désactiver' : 'Réactiver' %>
+                                </button>
+                            </form>
+
+                            <form action="/admin/utilisateurs/<%= u.id %>?_method=DELETE"
+                                  method="POST" data-confirm-delete>
+                                <button type="submit" class="btn-danger btn-sm">
+                                    Supprimer
+                                </button>
+                            </form>
+
+                        <% } %>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/footer') %>

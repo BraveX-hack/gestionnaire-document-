@@ -1,0 +1,10 @@
+const express=require('express');
+const router=express.Router();
+const authController=require('../controllers/auth.controller');
+const {validateInscription,validateConnexion,verifierValidation}=require('../middlewares/validate.middleware');
+router.get('/login', authController.loginForm);
+router.get('/register', authController.registerForm);
+router.post('/register', validateInscription, verifierValidation, authController.register);
+router.post('/login', validateConnexion, verifierValidation, authController.login);
+router.post('/logout', authController.logout);
+module.exports= router;

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title : 'Gestion des documents' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/documents" class="brand">
+        Gestion Documents
+    </a>
+
+    <nav>
+        <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+
+            <a href="/documents">Documents</a>
+            <% if (currentUser.peutGerer) { %>
+                <a href="/documents/nouveau">Ajouter</a>
+            <% } %>
+            <% if (currentUser.estSuperAdmin) { %>
+                <a href="/admin/utilisateurs">Utilisateurs</a>
+            <% } %>
+
+            <span class="badge badge-<%= currentUser.role %>">
+                <%= currentUser.role.replace('_', ' ') %>
+            </span>
+
+            <form action="/auth/logout" method="POST" style="display:inline">
+                <button class="btn-secondary">Déconnexion</button>
+            </form>
+
+        <% } else { %>
+
+            <a href="/auth/login">Connexion</a>
+            <a href="/auth/register">Inscription</a>
+
+        <% } %>
+    </nav>
+</header>
+
+<main class="container">

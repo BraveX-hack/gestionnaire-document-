@@ -1,0 +1,54 @@
+
+<%- include('../partials/header', { title: 'Modifier un document' }) %>
+
+<div class="card form-card">
+    <h1>Modifier le document</h1>
+
+    <% if (typeof erreurs !== 'undefined' && erreurs.length) { %>
+        <div class="alert alert-error">
+            <% erreurs.forEach(erreur => { %>
+                <p><%= erreur.msg || erreur %></p>
+            <% }) %>
+        </div>
+    <% } %>
+
+    <form action="/documents/<%= document.id %>?_method=PUT"
+          method="POST" enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label>Titre</label>
+            <input type="text" name="titre"
+                   value="<%= document.titre %>" required>
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description"><%= document.description || '' %></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Date de soumission</label>
+            <input type="date" name="date_soumission"
+                   value="<%= document.date_soumission %>" required>
+        </div>
+
+        <div class="form-group">
+            <label>Durée (jours)</label>
+            <input type="number" name="duree"
+                   value="<%= document.duree %>"
+                   min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Remplacer le fichier</label>
+            <input type="file" name="fichier"
+                   accept=".pdf,.jpg,.jpeg,.png">
+        </div>
+
+        <button type="submit">Enregistrer les modifications</button>
+        <a href="/documents" class="btn btn-light">Annuler</a>
+
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,76 @@
+<%- include('../partials/header', { title: 'Documents' }) %>
+
+<div class="actions" style="justify-content:space-between">
+    <h1>Documents</h1>
+    <% if (currentUser.peutGerer) { %>
+        <a href="/documents/nouveau" class="btn">
+            Ajouter un document
+        </a>
+    <% } %>
+</div>
+
+<h3>Filtrer par statut</h3>
+
+<div class="filters">
+    <a href="/documents" class="btn btn-light">Tous</a>
+    <a href="/documents?statut=en_attente" class="btn btn-light">
+        En attente
+    </a>
+    <a href="/documents?statut=en_cours" class="btn btn-light">
+        En cours
+    </a>
+    <a href="/documents?statut=archive" class="btn btn-light">
+        Archivés
+    </a>
+</div>
+
+<% if (documents && documents.length > 0) { %>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Date de soumission</th>
+                <th>Date de fin</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% documents.forEach(doc => { %>
+                <tr>
+                    <td><%= doc.titre %></td>
+                    <td><%= doc.date_soumission %></td>
+                    <td><%= doc.date_fin || '-' %></td>
+
+                    <td>
+                        <span class="badge badge-<%= doc.statut %>">
+                            <%= doc.statut.replace('_', ' ') %>
+                        </span>
+                    </td>
+
+                    <td class="actions">
+                        <a href="/documents/<%= doc.id %>">Voir</a>
+                        <% if (currentUser.peutGerer) { %>
+                            <a href="/documents/<%= doc.id %>/modifier">
+                                Modifier
+                            </a>
+                        <% } %>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<% } else { %>
+
+    <div class="card empty">
+        Aucun document trouvé.
+    </div>
+
+<% } %>
+
+<%- include('../partials/footer') %>
