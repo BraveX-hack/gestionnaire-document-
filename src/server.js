@@ -35,6 +35,11 @@ app.use((req, res, next) => {
     res.locals.currentUser = req.session.userId ? versVue(req.session.userId, req.session.role) : null;
     next();
 });
+
+app.get('/ping', (req, res) => {
+    res.status(200).json({ status: 'OK', message: 'Serveur actif' });
+});
+
 app.get('/', (req, res) => res.redirect('/documents'));
 app.use('/auth', authRoutes);
 app.use('/documents', documentsRoutes);
