@@ -18,9 +18,9 @@
         "ejs": "^7.0.2",
         "express": "^5.3.0",
         "express-session": "^1.19.0",
-        "mysql2": "^3.26.5",
-        "multer": "^2.5.0",
+        "express-validator": "^7.3.2",
         "method-override": "^3.0.0",
-        "express-validator":"^7.3.2"
+        "multer": "^2.5.0",
+        "mysql2": "^3.27.0"
     }
 }
